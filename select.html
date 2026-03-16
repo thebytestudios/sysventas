@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuario</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/2155/2155742.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./select.css">
+</head>
+<body>
+    <div id="message-box" class="message-box"></div>
+
+    <div class="bg-white bg-opacity-90 backdrop-blur-sm p-8 rounded-2xl shadow-xl w-full max-w-lg text-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/9187/9187604.png" alt="Logo" class="w-20 h-20 mx-auto mb-6">
+        <h2 class="text-3xl font-bold mb-8 text-gray-800">¿Quién está ingresando?</h2>
+        <div id="user-list" class="flex justify-center items-center flex-wrap gap-8"></div>
+        <p id="no-users-message" class="text-gray-600 mt-6 hidden">
+            No hay usuarios registrados. ¡Agrega el primero!
+        </p>
+    </div>
+
+    <div id="password-modal" class="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center hidden z-50">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-sm text-center relative dark:bg-gray-800">
+            <button id="close-password-modal-button" class="absolute top-2 right-4 text-2xl font-bold text-gray-500 hover:text-gray-800">&times;</button>
+            <div id="modal-user-icon" class="w-24 h-24 mx-auto rounded-2xl bg-blue-500 flex items-center justify-center text-white font-bold text-6xl mb-4 shadow-lg"></div>
+            <h3 id="modal-username" class="text-2xl font-bold mb-4 text-gray-800"></h3>
+            <p class="text-gray-600 mb-6">Ingresa tu contraseña para continuar</p>
+            <form id="password-form">
+                <input type="password" id="password-input" placeholder="Contraseña" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm mb-4" required>
+                <div id="password-error-message" class="text-red-500 text-sm hidden mb-4">Contraseña incorrecta.</div>
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="add-user-modal" class="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center hidden z-50">
+        <div class="modal-box bg-white p-8 rounded-2xl shadow-xl w-full max-w-lg relative dark:bg-gray-800">
+            <button id="close-add-user-modal-button" class="absolute top-2 right-4 text-2xl font-bold text-gray-500 hover:text-gray-800">&times;</button>
+            <h3 id="add-user-moda" class="text-2xl font-bold mb-6 text-gray-800">Registrar Nuevo Usuario</h3>
+            <form id="add-user-form" class="space-y-4 text-left">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="new-user-email" class="block text-sm font-medium">Correo</label>
+                        <input type="email" id="new-user-email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" placeholder="usuario12@gmail.com" required>
+                    </div>
+                    <div>
+                        <label for="new-user-username" class="block text-sm font-medium">Nombre de Usuario</label>
+                        <input type="text" id="new-user-username" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" placeholder="Administrador" required>
+                    </div>
+                </div>
+                <div>
+                    <label for="new-user-password" class="block text-sm font-medium">Contraseña</label>
+                    <input type="password" id="new-user-password" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" placeholder="Password"  required>
+                </div>
+                <div>
+                    <label for="new-user-phone" class="block text-sm font-medium">Teléfono</label>
+                    <input type="tel" id="new-user-phone" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" placeholder="09xxxxxx25" required>
+                </div>
+                <div>
+                    <label for="new-user-address" class="block text-sm font-medium">Dirección</label>
+                    <input type="text" id="new-user-address" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" required>
+                </div>
+                <div class="flex justify-end pt-4">
+                    <button type="submit" class="w-full px-6 py-3 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 transition-colors">Crear Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center z-[60] hidden">
+        <div class="w-16 h-16 border-8 border-blue-500 border-solid border-t-transparent rounded-full animate-spin"></div>
+    </div>
+
+    <script src="./select.js"></script>
+</body>
+</html>

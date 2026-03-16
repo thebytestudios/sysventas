@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesion</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/2155/2155742.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./index.js">
+</head>
+<body>
+    <div class="bg-white bg-opacity-90 backdrop-blur-sm p-8 rounded-2xl shadow-xl w-full max-w-sm text-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/9187/9187604.png" alt="Logo" class="w-20 h-20 mx-auto mb-6">
+        <h2 class="text-3xl font-bold mb-6 text-gray-800">Iniciar Sesion</h2>
+        <form id="login-form" class="space-y-6">
+            <div>
+                <input type="text" id="username" placeholder="Usuario" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm" required>
+            </div>
+            <div>
+                <input type="password" id="password" placeholder="Contraseña" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm" required>
+            </div>
+            <div id="error-message" class="text-red-500 text-sm hidden">Credenciales de administrador incorrectas.</div>
+            <button type="submit" id="login-button" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors flex items-center justify-center h-12">
+                <span id="button-text">Entrar</span>
+                <div id="loader" class="loader ml-2 hidden"></div>
+            </button>
+        </form>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>
