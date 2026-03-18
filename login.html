@@ -90,6 +90,12 @@
                 <button id="tab-invoices" class="tab-button flex items-center text-lg text-left px-4 py-2 font-semibold rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>Facturas</button>
 
                 <button id="tab-reports" class="tab-button flex items-center text-lg text-left px-4 py-2 font-semibold rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h3m-6-4h3" /></svg>Reportes</button>
+                <button id="tab-suppliers" class="tab-button flex items-center text-lg text-left px-4 py-2 font-semibold rounded-lg">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+    </svg>
+    Proveedores
+</button>
 
                 <button id="tab-configuration" class="tab-button flex items-center text-lg text-left px-4 py-2 font-semibold rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>Configuración</button>
             </div>
@@ -290,7 +296,61 @@
                         </div>
                     </div>
                 </div>
-                
+                <div id="content-suppliers" class="tab-content hidden p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-semibold text-gray-700">Registro de Proveedores</h2>
+        <button id="show-add-supplier-button" class="px-4 py-2 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+            Nuevo Registro
+        </button>
+    </div>
+
+    <div id="add-supplier-form-container" class="hidden bg-gray-50 p-6 rounded-lg shadow-inner mb-8 max-w-4xl mx-auto dark:bg-gray-800 dark:shadow-none border dark:border-gray-700">
+        <h3 class="text-xl font-semibold mb-6 text-gray-700 dark:text-gray-100 border-b pb-3 dark:border-gray-700">Datos de la Compra / Proveedor</h3>
+        <form id="supplier-form" class="space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+                <div>
+                    <label class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-200">Nombre del Proveedor *</label>
+                    <input type="text" id="supplier-name" class="w-full border-gray-300 rounded-lg shadow-sm p-2.5 border focus:ring-2 focus:ring-blue-200 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:ring-blue-900" placeholder="Ej: Distribuidora Norte" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-200">Correo Electrónico (Opcional)</label>
+                    <input type="email" id="supplier-email" class="w-full border-gray-300 rounded-lg shadow-sm p-2.5 border focus:ring-2 focus:ring-blue-200 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:ring-blue-900" placeholder="proveedor@correo.com">
+                </div>
+                <div>
+    <label class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-200">Teléfono / Celular</label>
+    <input type="tel" id="supplier-phone" class="w-full border-gray-300 rounded-lg shadow-sm p-2.5 border focus:ring-2 focus:ring-blue-200 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:ring-blue-900" placeholder="0987654321">
+</div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-200">Producto o Servicio a proveer *</label>
+                    <input type="text" id="supplier-product" class="w-full border-gray-300 rounded-lg shadow-sm p-2.5 border focus:ring-2 focus:ring-blue-200 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:ring-blue-900" placeholder="Ej: Lote de 50 camisetas" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4 md:col-span-2">
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-200">Cantidad *</label>
+                        <input type="number" id="supplier-quantity" class="w-full border-gray-300 rounded-lg shadow-sm p-2.5 border focus:ring-2 focus:ring-blue-200 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-blue-900" required min="1" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-200">Costo Total de la Compra ($) *</label>
+                        <input type="number" id="supplier-cost" class="w-full border-gray-300 rounded-lg shadow-sm p-2.5 border focus:ring-2 focus:ring-blue-200 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-blue-900" required step="0.01" min="0" placeholder="0.00">
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-3 mt-8 pt-5 border-t dark:border-gray-700">
+                <button type="button" id="cancel-add-supplier-button" class="px-6 py-2.5 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">Cancelar</button>
+                <button type="submit" class="px-6 py-2.5 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 transition-colors flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+                    Guardar Registro
+                </button>
+            </div>
+        </form>
+    </div>
+
+   <div class="mt-8">
+        <div id="suppliers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        </div>
+    </div>
+</div>
                 <div id="content-configuration" class="tab-content hidden p-6">
                     <h2 class="text-3xl font-bold text-gray-800 mb-8">Configuración del Sistema</h2>
 
