@@ -1,4 +1,4 @@
-
+let suppliers = JSON.parse(localStorage.getItem('suppliers')) || [];
         let products = JSON.parse(localStorage.getItem('products')) || [];
         let salesHistory = JSON.parse(localStorage.getItem('salesHistory')) || [];
         let closedBoxReports = JSON.parse(localStorage.getItem('closedBoxReports')) || [];
@@ -659,21 +659,24 @@ document.getElementById('receipt-change').textContent = `$${change.toFixed(2)}`;
             });
         }
 
-        function updateUI() {
-            renderProducts(); 
-            renderAvailableProducts(productSearchInput.value);
-            updateCart(); 
-            updateHomepageDashboard();
-            updateReportsPage(); 
-            renderUsers();
-            renderInvoices(invoiceSearchInput.value);
+       function updateUI() {
+    renderProducts(); 
+    renderAvailableProducts(productSearchInput.value);
+    updateCart(); 
+    updateHomepageDashboard();
+    updateReportsPage(); 
+    renderUsers();
+    renderInvoices(invoiceSearchInput.value);
+    
+    // --- NUEVA LÍNEA PARA PROVEEDORES ---
+    renderSuppliers(); 
 
-            if (users.length >= 2) {
-                showAddUserButton.classList.add('hidden');
-            } else {
-                showAddUserButton.classList.remove('hidden');
-            }
-        }
+    if (users.length >= 2) {
+        showAddUserButton.classList.add('hidden');
+    } else {
+        showAddUserButton.classList.remove('hidden');
+    }
+}
         
         tabButtons.forEach(b => b.addEventListener('click', () => setActiveTab(b.id.replace('tab-', ''))));
         productForm.addEventListener('submit', (e) => {
@@ -909,3 +912,99 @@ document.getElementById('receipt-change').textContent = `$${change.toFixed(2)}`;
         skipTourButton.addEventListener('click', () => tourConfirmModal.classList.add('hidden'));
         startTourButton.addEventListener('click', startTour);
     
+        // --- LÓGICA DE PROVEEDORES ---
+
+// Variables del DOM para proveedores
+const showAddSupplierButton = document.getElementById('show-add-supplier-button');
+const addSupplierFormContainer = document.getElementById('add-supplier-form-container');
+const cancelAddSupplierButton = document.getElementById('cancel-add-supplier-button');
+const supplierForm = document.getElementById('supplier-form');
+const suppliersTableBody = document.getElementById('suppliers-table-body');
+
+// Función para pintar la tabla
+function renderSuppliers() {
+    if (!suppliersTableBody) return;
+    suppliersTableBody.innerHTML = '';
+    
+    if (suppliers.length === 0) {
+        suppliersTableBody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-gray-500">No hay compras a proveedores registradas.</td></tr>`;
+        return;
+    }
+    
+    suppliers.forEach((sup, index) => {
+        const row = document.createElement('tr');
+        row.className = "hover:bg-gray-50 dark:hover:bg-gray-700";
+        row.innerHTML = `
+            <td class="py-4 px-6 font-bold text-gray-800 dark:text-gray-200">${sup.name}</td>
+            <td class="py-4 px-6 text-gray-600 dark:text-gray-300">${sup.email || '-'}</td>
+            <td class="py-4 px-6 text-gray-600 dark:text-gray-300">${sup.product}</td>
+            <td class="py-4 px-6 text-gray-600 dark:text-gray-300">${sup.quantity}</td>
+            <td class="py-4 px-6 font-semibold text-blue-600 dark:text-blue-400">$${parseFloat(sup.cost).toFixed(2)}</td>
+            <td class="py-4 px-6">
+                <button onclick="deleteSupplier(${index})" class="text-red-500 hover:text-red-700 font-medium">Eliminar</button>
+            </td>
+        `;
+        suppliersTableBody.appendChild(row);
+    });
+}
+
+// Función para eliminar un proveedor
+window.deleteSupplier = function(index) {
+    showConfirmModal('¿Seguro que quieres eliminar este registro?', confirmed => {
+        if(confirmed) {
+            suppliers.splice(index, 1);
+            localStorage.setItem('suppliers', JSON.stringify(suppliers));
+            showMessage('success', 'Registro eliminado correctamente.');
+            renderSuppliers();
+        }
+    });
+};
+
+// Eventos de los botones del formulario
+if (showAddSupplierButton) {
+    showAddSupplierButton.addEventListener('click', () => {
+        addSupplierFormContainer.classList.remove('hidden');
+    });
+}
+
+if (cancelAddSupplierButton) {
+    cancelAddSupplierButton.addEventListener('click', () => {
+        supplierForm.reset();
+        addSupplierFormContainer.classList.add('hidden');
+    });
+}
+
+// Guardar los datos en localStorage al enviar el formulario
+if (supplierForm) {
+    supplierForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showLoading('Guardando registro...');
+        
+        setTimeout(() => {
+            const newSupplier = {
+                name: document.getElementById('supplier-name').value,
+                email: document.getElementById('supplier-email').value,
+                product: document.getElementById('supplier-product').value,
+                quantity: document.getElementById('supplier-quantity').value,
+                cost: document.getElementById('supplier-cost').value,
+                date: new Date().toISOString()
+            };
+            
+            suppliers.push(newSupplier);
+            localStorage.setItem('suppliers', JSON.stringify(suppliers));
+            
+            supplierForm.reset();
+            addSupplierFormContainer.classList.add('hidden');
+            hideLoading();
+            showMessage('success', 'Proveedor registrado con éxito');
+            renderSuppliers();
+        }, 800); // Pequeña animación de carga
+    });
+}
+
+// Asegurarnos de que la tabla se pinte al iniciar
+document.addEventListener('DOMContentLoaded', () => {
+    // Si tu updateUI() no lo cubre, lo ejecutamos directo
+    renderSuppliers();
+});
+
